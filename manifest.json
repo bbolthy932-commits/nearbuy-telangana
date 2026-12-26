@@ -1,9 +1,10 @@
-name": "NEARBUY Telangana",
+{
+  "name": "NEARBUY Telangana",
   "short_name": "NEARBUY",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#eef3fb",
-  "theme_color": "#073b9a",
+  "background_color": "#eefffe",
+  "theme_color": "#073b3a",
   "icons": [
     {
       "src": "icon-192.png",
