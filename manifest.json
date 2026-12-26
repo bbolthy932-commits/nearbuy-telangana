@@ -1,5 +1,4 @@
-{
-  "name": "NEARBUY Telangana",
+name": "NEARBUY Telangana",
   "short_name": "NEARBUY",
   "start_url": "./index.html",
   "display": "standalone",
