@@ -57,9 +57,10 @@ h2{font-size:17px;margin:16px 0 10px;display:flex;justify-content:space-between;
 .listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px}
 .listing{background:var(--card);border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
 .listing.is-offer{border:1.5px solid #fca5a5}
-.photo-wrap{position:relative;width:100%;height:135px;background:#edf2ee;display:grid;place-items:center;font-size:36px;overflow:hidden}
-.photo-wrap img{width:100%;height:100%;object-fit:cover}
-.wish-btn{position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,0.92);box-shadow:0 2px 6px rgba(0,0,0,0.18);display:grid;place-items:center;font-size:15px;cursor:pointer}
+.photo-wrap{position:relative;width:100%;height:140px;background:#f8faf9;display:grid;place-items:center;font-size:36px;overflow:hidden;cursor:pointer}
+.photo-wrap img{width:100%;height:100%;object-fit:contain;background:#f8faf9}
+.photo-count{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,0.72);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px}
+.wish-btn{position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,0.92);box-shadow:0 2px 6px rgba(0,0,0,0.18);display:grid;place-items:center;font-size:15px;cursor:pointer;z-index:2}
 .card-body{padding:9px;display:flex;flex-direction:column;flex:1}
 .price{font-weight:900;color:var(--ink);font-size:16px;margin-bottom:2px}
 .listing h3{font-size:13px;font-weight:600;margin:2px 0 4px;line-height:1.3;color:#334155;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -77,9 +78,12 @@ h2{font-size:17px;margin:16px 0 10px;display:flex;justify-content:space-between;
 .panel.show{display:block}.panel h2{margin-top:0;color:var(--green)}
 .field{margin:10px 0}.field label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px}
 .field input:not([type=file]),.field select{width:100%;min-height:42px;border-radius:10px;background:#f8faf9;border:1px solid #cbd5e1;padding:9px 11px;font-size:14px}
-.upload-box{display:block;border:2px dashed var(--green);background:#f0f9f4;border-radius:12px;padding:16px 12px;text-align:center;color:var(--green);cursor:pointer}
+.upload-box{display:block;border:2px dashed var(--green);background:#f0f9f4;border-radius:12px;padding:14px 12px;text-align:center;color:var(--green);cursor:pointer}
 #photo{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-#photoPreview{display:none;width:100%;max-height:200px;object-fit:contain;border-radius:10px;margin-top:8px;background:#f4f7fb}
+.preview-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.preview-item{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:1px solid #cbd5e1;background:#f1f5f9}
+.preview-item img{width:100%;height:100%;object-fit:contain}
+.remove-img{position:absolute;top:2px;right:2px;background:rgba(220,38,38,0.92);color:#fff;border:0;border-radius:50%;width:18px;height:18px;font-size:11px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .form-actions{display:flex;gap:8px;margin-top:12px}
 .primary{border:0;background:var(--green);color:white;border-radius:10px;padding:11px 16px;font-weight:700;flex:1;cursor:pointer}
 .secondary{border:1px solid #cbd5e1;background:white;color:var(--ink);border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
@@ -91,6 +95,18 @@ h2{font-size:17px;margin:16px 0 10px;display:flex;justify-content:space-between;
 .status-msg{font-size:13px;font-weight:700;margin-top:8px;color:var(--green)}
 .error-msg{font-size:13px;font-weight:700;margin-top:8px;color:var(--red);background:#fef2f2;padding:10px;border-radius:10px;border:1px solid #fecaca}
 footer{text-align:center;color:#64748b;font-size:11px;padding:10px 0 18px}
+
+/* Full-Screen Image Viewer Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:100;flex-direction:column;justify-content:center;align-items:center;padding:16px}
+.modal.show{display:flex}
+.modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.2);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
+.modal-img-wrap{width:100%;max-width:600px;height:68vh;display:flex;align-items:center;justify-content:center;position:relative}
+.modal-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.modal-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.22);color:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer}
+.modal-nav.prev{left:6px}
+.modal-nav.next{right:6px}
+.modal-caption{color:#fff;font-size:14px;font-weight:700;margin-top:12px;text-align:center}
+.modal-counter{color:#cbd5e1;font-size:12px;margin-top:4px}
 
 /* Bottom Navigation with Center Floating + Button */
 nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;height:62px;max-width:760px;margin:auto;z-index:40;padding:0 6px}
@@ -180,10 +196,10 @@ nav button.active-nav{color:var(--green)}
     </div>
     <div class="field"><label>Contact Mobile</label><input id="phone" type="tel" maxlength="10" placeholder="10-digit number"></div>
     <div class="field">
-      <label>Product Photo (optional)</label>
-      <label class="upload-box" for="photo"><strong>📷 Tap to Upload Photo</strong></label>
-      <input id="photo" type="file" accept="image/*" onchange="previewPhoto(event)">
-      <img id="photoPreview" alt="Preview">
+      <label>Product Photos <span id="photoCounter" style="color:var(--green)">(0/5 selected)</span></label>
+      <label class="upload-box" for="photo"><strong>📷 Tap to Upload Photos (Up to 5)</strong><br><small>Select 1 to 5 photos from your phone</small></label>
+      <input id="photo" type="file" accept="image/*" multiple onchange="previewPhotos(event)">
+      <div id="photoPreviewGrid" class="preview-grid"></div>
     </div>
     <div id="postMsg"></div>
     <div class="form-actions">
@@ -196,7 +212,7 @@ nav button.active-nav{color:var(--green)}
   <div class="promo-banner">
     <div>
       <h3>Sell Fast in Telangana</h3>
-      <p>Zero fees • Direct calls • Local shop offers</p>
+      <p>Zero fees • Direct calls • Up to 5 photos</p>
     </div>
     <button class="promo-btn" onclick="openPost('Shop Offer')">Post Offer</button>
   </div>
@@ -228,6 +244,18 @@ nav button.active-nav{color:var(--green)}
   <footer>NEARBUY · Telangana Local Marketplace · Powered by Firebase</footer>
 </main>
 
+<!-- Full-Screen Photo Lightbox Modal -->
+<div id="photoModal" class="modal" onclick="if(event.target===this) closeModal()">
+  <button class="modal-close" onclick="closeModal()">×</button>
+  <div class="modal-img-wrap">
+    <button class="modal-nav prev" id="prevImgBtn" onclick="changeModalImg(-1)">‹</button>
+    <img id="modalImg" src="" alt="Full View">
+    <button class="modal-nav next" id="nextImgBtn" onclick="changeModalImg(1)">›</button>
+  </div>
+  <div class="modal-caption" id="modalCaption"></div>
+  <div class="modal-counter" id="modalCounter"></div>
+</div>
+
 <!-- Bottom Navigation Bar -->
 <nav>
   <button class="active-nav" onclick="filterCat('All')"><span class="ico">🏠</span>Home</button>
@@ -252,8 +280,12 @@ const firebaseConfig = {
   measurementId: "G-26D1D324BQ"
 };
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-let ads = [], active = 'All', currentUser = null, authMode = 'login', compressedImageData = '';
+let ads = [], active = 'All', currentUser = null, authMode = 'login';
+let uploadedImages = [];
 let userLat = null, userLng = null;
+
+// Modal state
+let modalImages = [], modalIndex = 0;
 
 // Wishlist via localStorage
 let wishlist = JSON.parse(localStorage.getItem('nearbuy_wishlist') || '[]');
@@ -313,6 +345,84 @@ window.toggleExtraFields = function() {
   document.getElementById('offerFields').style.display = (cat === 'Shop Offer') ? 'block' : 'none';
 };
 
+// Multi-Photo Compression (up to 5 photos, keeps total under Firestore 1MB limit)
+function compressImage(file) {
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 550;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.52));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+window.previewPhotos = async function(event) {
+  const files = Array.from(event.target.files || []);
+  for (const file of files) {
+    if (uploadedImages.length >= 5) {
+      alert('Maximum 5 photos allowed per ad.');
+      break;
+    }
+    if (!file.type.startsWith('image/')) continue;
+    const dataUrl = await compressImage(file);
+    uploadedImages.push(dataUrl);
+  }
+  event.target.value = '';
+  renderPhotoPreviews();
+};
+
+window.removePreviewPhoto = function(idx) {
+  uploadedImages.splice(idx, 1);
+  renderPhotoPreviews();
+};
+
+function renderPhotoPreviews() {
+  document.getElementById('photoCounter').textContent = `(${uploadedImages.length}/5 selected)`;
+  document.getElementById('photoPreviewGrid').innerHTML = uploadedImages.map((src, i) => `
+    <div class="preview-item">
+      <img src="${src}" alt="Photo ${i+1}">
+      <button type="button" class="remove-img" onclick="removePreviewPhoto(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+// Full-Screen Photo Modal Gallery
+window.openGallery = function(adId) {
+  const ad = ads.find(a => a.id === adId);
+  if (!ad) return;
+  modalImages = (Array.isArray(ad.images) && ad.images.length) ? ad.images : (ad.image ? [ad.image] : []);
+  if (!modalImages.length) return;
+  modalIndex = 0;
+  document.getElementById('modalCaption').textContent = ad.title || '';
+  updateModalView();
+  document.getElementById('photoModal').classList.add('show');
+};
+
+window.closeModal = () => document.getElementById('photoModal').classList.remove('show');
+
+window.changeModalImg = function(dir) {
+  modalIndex = (modalIndex + dir + modalImages.length) % modalImages.length;
+  updateModalView();
+};
+
+function updateModalView() {
+  document.getElementById('modalImg').src = modalImages[modalIndex];
+  document.getElementById('modalCounter').textContent = `Photo ${modalIndex + 1} of ${modalImages.length}`;
+  const showNav = modalImages.length > 1;
+  document.getElementById('prevImgBtn').style.display = showNav ? 'block' : 'none';
+  document.getElementById('nextImgBtn').style.display = showNav ? 'block' : 'none';
+}
+
 // Fixed Firebase Load (with fallback if index/createdAt missing)
 async function loadAds() {
   const box = document.getElementById('listings');
@@ -350,7 +460,7 @@ window.render = function() {
   });
 
   if (userLat && userLng) {
-    items = items.map(a  => ({ ...a, kmAway: calcDist(userLat, userLng, a.lat, a.lng) }));
+    items = items.map(a => ({ ...a, kmAway: calcDist(userLat, userLng, a.lat, a.lng) }));
     items.sort((a, b) => (a.kmAway !== null ? Number(a.kmAway) : 9999) - (b.kmAway !== null ? Number(b.kmAway) : 9999));
   }
 
@@ -368,6 +478,8 @@ window.render = function() {
     const isOffer = a.cat === 'Shop Offer';
     const isBike = a.cat === 'Bikes';
     const isSaved = wishlist.includes(a.id);
+    const adImgs = (Array.isArray(a.images) && a.images.length) ? a.images : (a.image ? [a.image] : []);
+    const mainImg = adImgs[0] || '';
 
     let badge = `<span class="badge">${escapeHtml(a.cat || 'Ad')}</span>`;
     if (isOffer) badge = `<span class="sale-badge">🔥 ${escapeHtml(a.offerTag || 'OFFER')}</span>`;
@@ -375,9 +487,10 @@ window.render = function() {
     const distLabel = a.kmAway ? ` • ${a.kmAway} km` : '';
 
     return `<article class="listing ${isOffer ? 'is-offer' : ''}">
-      <div class="photo-wrap">
-        ${a.image ? `<img src="${a.image}" alt="">` : (isOffer ? '🏷️' : isBike ? '🏍️' : '📦')}
-        <button class="wish-btn" onclick="toggleWishlist('${a.id}')" title="Save">${isSaved ? '❤️' : '🤍'}</button>
+      <div class="photo-wrap" onclick="openGallery('${a.id}')">
+        ${mainImg ? `<img src="${mainImg}" alt="">` : (isOffer ? '🏷️' : isBike ? '🏍️' : '📦')}
+        ${adImgs.length > 1 ? `<span class="photo-count">📷 ${adImgs.length}</span>` : ''}
+        <button class="wish-btn" onclick="event.stopPropagation();toggleWishlist('${a.id}')" title="Save">${isSaved ? '❤️' : '🤍'}</button>
       </div>
       <div class="card-body">
         ${badge}
@@ -456,25 +569,6 @@ window.openPost = function(cat) {
 };
 window.closePost = () => document.getElementById('post').classList.remove('show');
 
-window.previewPhoto = function(event) {
-  const file = event.target.files && event.target.files[0], img = document.getElementById('photoPreview');
-  compressedImageData = '';
-  if (!file) { img.style.display = 'none'; return; }
-  const reader = new FileReader();
-  reader.onload = e => {
-    const image = new Image();
-    image.onload = () => {
-      const canvas = document.createElement('canvas'), maxW = 500, scale = Math.min(1, maxW / image.width);
-      canvas.width = image.width * scale; canvas.height = image.height * scale;
-      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-      compressedImageData = canvas.toDataURL('image/jpeg', 0.65);
-      img.src = compressedImageData; img.style.display = 'block';
-    };
-    image.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-};
-
 window.addAd = async function() {
   if (!currentUser) { openAuthPanel(); return; }
   const title = document.getElementById('title').value.trim();
@@ -495,13 +589,14 @@ window.addAd = async function() {
     await addDoc(collection(db, 'ads'), {
       title, cat, price, dist, phone, bikeYear, bikeKm, offerTag,
       lat: userLat, lng: userLng,
-      image: compressedImageData,
+      image: uploadedImages[0] || '',
+      images: uploadedImages,
       userId: currentUser.uid, userEmail: currentUser.email,
       createdAt: serverTimestamp()
     });
     ['title','price','phone','bikeYear','bikeKm','offerTag','photo'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('photoPreview').style.display = 'none';
-    compressedImageData = '';
+    uploadedImages = [];
+    renderPhotoPreviews();
     closePost(); await loadAds();
     alert('Success! Your ad is live.');
   } catch (err) { msg.innerHTML = `<div class="error-msg">Error: ${escapeHtml(err.message)}</div>`; }
