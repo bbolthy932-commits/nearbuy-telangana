@@ -6,193 +6,235 @@
 <title>NEARBUY — Telangana Local Marketplace</title>
 <!-- PWA Setup -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#073b9a">
+<meta name="theme-color" content="#006837">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--blue:#073b9a;--blue2:#0867dc;--yellow:#ffc400;--green:#08734d;--red:#dc2626;--ink:#172033;--muted:#687386;--bg:#eef3fb}
+:root{
+  --green:#006837;
+  --green2:#008547;
+  --yellow:#ffc400;
+  --yellow2:#ffe066;
+  --red:#dc2626;
+  --ink:#172033;
+  --muted:#64748b;
+  --bg:#f4f7f5;
+  --card:#ffffff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;padding:16px 16px 18px;border-radius:0 0 22px 22px}
-.header-top{display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px}
-.pin{background:var(--yellow);color:var(--blue);border-radius:50% 50% 50% 0;padding:7px 10px;font-size:18px}
-.auth-btn{background:rgba(255,255,255,.2);color:white;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
-.tag{font-size:12px;margin:4px 0 12px 46px;opacity:.9}
-.loc-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.15);padding:8px 12px;border-radius:12px;margin-bottom:10px;font-size:13px}
-.loc-btn{background:var(--yellow);color:var(--blue);border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
-select,input,textarea{font:inherit;border:1px solid #d9e0ea;border-radius:12px;padding:12px;background:white;width:100%;outline:none}
-.search{margin-top:6px}.wrap{padding:14px 16px;max-width:760px;margin:auto}
-h2{font-size:18px;margin:18px 0 10px}
-.cat-scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
-.cat-scroll::-webkit-scrollbar{display:none}
-.cat-pill{border:1px solid #dce5f1;background:white;color:var(--ink);border-radius:20px;padding:9px 14px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 2px 5px #102b5008}
-.cat-pill.active{background:var(--blue2);color:white;border-color:var(--blue2)}
-.cat-pill.offer-pill{border-color:#fca5a5;color:var(--red);background:#fef2f2}
-.cat-pill.offer-pill.active{background:var(--red);color:white;border-color:var(--red)}
-.cat-pill.wish-pill{border-color:#fbcfe8;color:#be185d;background:#fdf2f8}
-.cat-pill.wish-pill.active{background:#db2777;color:white;border-color:#db2777}
-button{cursor:pointer}.primary:active,.cat-pill:active,.wish-btn:active{transform:scale(.96)}
-.primary{border:0;background:linear-gradient(135deg,#0867dc,#073b9a);color:white;border-radius:12px;padding:13px 18px;font-weight:700;box-shadow:0 5px 14px #0867dc30}
-.secondary{border:1px solid #d7dfeb;background:white;color:var(--blue);border-radius:12px;padding:11px 14px;font-weight:700}
-.danger{border:0;background:#e53935;color:white;border-radius:12px;padding:11px 14px;font-weight:700}
-.toolbar{display:flex;gap:9px;margin:10px 0}.toolbar button{flex:1}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink);padding-bottom:78px}
+
+/* Clean OLX-style Header with Green & Yellow Accent */
+header{background:white;padding:12px 14px 10px;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:30}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;color:var(--green)}
+.pin{background:var(--yellow);color:var(--green);border-radius:50% 50% 50% 0;padding:6px 8px;font-size:15px}
+.loc-chip{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink);background:#f1f5f2;padding:6px 10px;border-radius:20px;border:1px solid #d1e3d8;cursor:pointer;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-row{display:flex;align-items:center;gap:8px}
+.search-box{flex:1;position:relative}
+.search-box input{width:100%;padding:10px 12px 10px 34px;border:2px solid var(--green);border-radius:10px;font-size:14px;outline:none;background:#fff}
+.search-box::before{content:'🔍';position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px}
+.icon-btn{background:#f1f5f2;border:1px solid #d1e3d8;border-radius:10px;width:42px;height:42px;display:grid;place-items:center;font-size:18px;cursor:pointer;position:relative;flex-shrink:0}
+.wish-count{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
+
+.wrap{padding:12px 14px;max-width:760px;margin:auto}
+
+/* Promo Banner */
+.promo-banner{background:linear-gradient(135deg,var(--green),var(--green2));color:white;border-radius:14px;padding:14px 16px;margin:6px 0 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,104,55,0.18)}
+.promo-banner h3{margin:0 0 4px;font-size:16px}
+.promo-banner p{margin:0;font-size:12px;opacity:.92}
+.promo-btn{background:var(--yellow);color:var(--green);border:0;border-radius:20px;padding:8px 14px;font-weight:800;font-size:12.5px;white-space:nowrap;cursor:pointer}
+
+/* 2x4 Category Grid */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 16px}
+.cat-item{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer;font-size:11px;font-weight:700;color:var(--ink);transition:.15s}
+.cat-item.active{border-color:var(--green);background:#e8f5ee;color:var(--green)}
+.cat-item span{display:block;font-size:24px;margin-bottom:4px}
+
+h2{font-size:17px;margin:16px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.view-all{font-size:12.5px;color:var(--green);font-weight:700;cursor:pointer;border:0;background:none}
 
 /* Card-Based Grid Layout */
-.listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:8px}
-.listing{background:white;border-radius:16px;padding:10px;display:flex;flex-direction:column;box-shadow:0 4px 10px #102b5012;position:relative;border:1px solid #edf2f7}
-.listing.is-offer{border:1.5px solid #fecaca;background:#fffafa}
-.photo{width:100%;height:135px;border-radius:12px;background:#eaf1fb;display:grid;place-items:center;font-size:36px;overflow:hidden;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover}
-.card-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:4px}
-.wish-btn{border:1px solid #e2e8f0;background:#f8fafc;border-radius:20px;padding:3px 8px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:3px;color:#475569;flex-shrink:0}
-.wish-btn.saved{background:#fdf2f8;border-color:#f9a8d4;color:#db2777}
-.listing h3{font-size:14px;margin:6px 0 4px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.price{font-weight:800;color:var(--green);font-size:15px}
-.small{font-size:11.5px;color:var(--muted);margin-top:4px}
-.badge{display:inline-block;background:#e9f7ef;color:var(--green);padding:3px 7px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sale-badge{display:inline-block;background:var(--red);color:#fff;padding:3px 7px;border-radius:20px;font-size:10px;font-weight:700}
-.bike-badge{display:inline-block;background:#166534;color:#facc15;padding:3px 7px;border-radius:20px;font-size:10px;font-weight:700}
-.card-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px}
-.call-link{display:inline-block;background:#e8f0fe;color:#073b9a;padding:5px 8px;border-radius:8px;text-decoration:none;font-weight:700;font-size:11px;text-align:center;flex:1}
-.report-btn{background:white;border:1px solid #d7dfeb;color:var(--blue);padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700}
-.del-btn{background:#fee2e2;color:#b91c1c;border:0;padding:4px 8px;border-radius:8px;font-weight:700;font-size:11px;width:100%;margin-top:2px}
+.listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px}
+.listing{background:var(--card);border-radius:12px;border:1px solid #e2e8f0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
+.listing.is-offer{border:1.5px solid #fca5a5}
+.photo-wrap{position:relative;width:100%;height:135px;background:#edf2ee;display:grid;place-items:center;font-size:36px;overflow:hidden}
+.photo-wrap img{width:100%;height:100%;object-fit:cover}
+.wish-btn{position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,0.92);box-shadow:0 2px 6px rgba(0,0,0,0.18);display:grid;place-items:center;font-size:15px;cursor:pointer}
+.card-body{padding:9px;display:flex;flex-direction:column;flex:1}
+.price{font-weight:900;color:var(--ink);font-size:16px;margin-bottom:2px}
+.listing h3{font-size:13px;font-weight:600;margin:2px 0 4px;line-height:1.3;color:#334155;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:11px;color:var(--muted);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;background:#e8f5ee;color:var(--green);padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;align-self:flex-start;margin-bottom:4px}
+.sale-badge{display:inline-block;background:var(--red);color:#fff;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;align-self:flex-start;margin-bottom:4px}
+.bike-badge{display:inline-block;background:var(--green);color:var(--yellow);padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;align-self:flex-start;margin-bottom:4px}
+.card-actions{display:flex;gap:5px;margin-top:auto;padding-top:6px;border-top:1px solid #f1f5f9}
+.call-link{background:var(--green);color:white;padding:5px 6px;border-radius:7px;text-decoration:none;font-weight:700;font-size:11px;text-align:center;flex:1}
+.report-btn{background:#f1f5f9;border:0;color:#475569;padding:5px 7px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.del-btn{background:#fee2e2;color:#b91c1c;border:0;padding:5px 8px;border-radius:7px;font-weight:700;font-size:11px;cursor:pointer;width:100%;margin-top:5px}
 
-.panel{display:none;border:1px solid #e6ebf3;border-radius:22px;padding:18px;background:linear-gradient(180deg,#fff,#fbfdff);margin:12px 0;box-shadow:0 2px 10px #102b5010}
-.panel.show{display:block}.panel h2{font-size:20px;margin-top:0}
-.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;color:#344054;margin-bottom:5px}
-.field input:not([type=file]),.field select{min-height:46px;border-radius:12px;background:#f9fbff;border:1px solid #dce5f1;padding:10px 12px}
-.upload-box{display:block;border:2px dashed #8db5ef;background:#f1f7ff;border-radius:16px;padding:18px 14px;text-align:center;color:#174b9b;cursor:pointer}
-.upload-box .upload-icon{font-size:30px;display:block;margin-bottom:4px}
+/* Forms & Panels */
+.panel{display:none;border:1px solid #d1e3d8;border-radius:16px;padding:16px;background:white;margin:12px 0;box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.panel.show{display:block}.panel h2{margin-top:0;color:var(--green)}
+.field{margin:10px 0}.field label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px}
+.field input:not([type=file]),.field select{width:100%;min-height:42px;border-radius:10px;background:#f8faf9;border:1px solid #cbd5e1;padding:9px 11px;font-size:14px}
+.upload-box{display:block;border:2px dashed var(--green);background:#f0f9f4;border-radius:12px;padding:16px 12px;text-align:center;color:var(--green);cursor:pointer}
 #photo{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-#photoPreview{display:none;width:100%;max-height:220px;object-fit:contain;border-radius:14px;margin-top:10px;background:#f4f7fb}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.notice{background:#fff9e6;border:1px solid #ffe29a;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.45;margin:14px 0}
-.status-msg{font-size:13px;font-weight:700;margin-top:8px;color:var(--blue)}
-.error-msg{font-size:13px;font-weight:700;margin-top:8px;color:#c62828}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid #dce5f1;background:#f4f7fb;font-weight:700;color:#566174}
-.tabs button.active{background:var(--blue2);color:white;border-color:var(--blue2)}
-nav{position:sticky;bottom:0;background:white;border-top:1px solid #e4e9f0;display:flex;justify-content:space-around;padding:10px 4px;max-width:760px;margin:auto;z-index:20}
-nav button{border:0;background:none;color:#566174;font-weight:700;font-size:12px}
-nav button b{display:block;font-size:20px;margin-bottom:2px}
-footer{text-align:center;color:#8a94a5;font-size:11px;padding:14px}
+#photoPreview{display:none;width:100%;max-height:200px;object-fit:contain;border-radius:10px;margin-top:8px;background:#f4f7fb}
+.form-actions{display:flex;gap:8px;margin-top:12px}
+.primary{border:0;background:var(--green);color:white;border-radius:10px;padding:11px 16px;font-weight:700;flex:1;cursor:pointer}
+.secondary{border:1px solid #cbd5e1;background:white;color:var(--ink);border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
+.danger{border:0;background:var(--red);color:white;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:12.5px;cursor:pointer}
+.tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px;font-size:12px;line-height:1.45;margin:14px 0;color:#78350f}
+.status-msg{font-size:13px;font-weight:700;margin-top:8px;color:var(--green)}
+.error-msg{font-size:13px;font-weight:700;margin-top:8px;color:var(--red);background:#fef2f2;padding:10px;border-radius:10px;border:1px solid #fecaca}
+footer{text-align:center;color:#64748b;font-size:11px;padding:10px 0 18px}
+
+/* Bottom Navigation with Center Floating + Button */
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;align-items:center;height:62px;max-width:760px;margin:auto;z-index:40;padding:0 6px}
+nav button{border:0;background:none;color:#475569;font-weight:700;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;width:60px}
+nav button .ico{font-size:20px}
+nav button.active-nav{color:var(--green)}
+.fab-sell{width:54px;height:54px;border-radius:50%;background:var(--green);border:4px solid var(--yellow);color:white;font-size:26px;font-weight:900;display:grid;place-items:center;margin-top:-24px;box-shadow:0 4px 12px rgba(0,104,55,0.35);cursor:pointer}
 </style>
 </head>
 <body>
+
 <header>
   <div class="header-top">
-    <div class="brand"><span class="pin">🛒</span><span>NEAR<span style="color:#ffd21a">BUY</span></span></div>
-    <button id="topAuthBtn" class="auth-btn" onclick="openAuthPanel()">Login / Register</button>
+    <div class="brand"><span class="pin">🛒</span><span>NEAR<span style="color:#d49b00">BUY</span></span></div>
+    <button class="loc-chip" id="locBtn" onclick="detectUserLocation()">
+      <span>📍</span><span id="locText">All Telangana</span>
+    </button>
   </div>
-  <div class="tag">Telangana Local Marketplace · Auto-Location & Shop Offers</div>
-  <div class="loc-bar">
-    <span id="locText">📍 Showing all latest ads</span>
-    <button class="loc-btn" onclick="detectUserLocation()">Use My GPS</button>
+  <div class="search-row">
+    <div class="search-box">
+      <input id="search" placeholder="Search bikes, mobiles, offers..." oninput="render()">
+    </div>
+    <button class="icon-btn" onclick="filterCat('Wishlist')" title="Saved Wishlist">
+      ❤️<span class="wish-count" id="wishCount">0</span>
+    </button>
   </div>
-  <div class="search"><input id="search" placeholder="Search mobiles, shirts, bikes, year-end sales..." oninput="render()"></div>
 </header>
 
 <main class="wrap">
+  <!-- Auth Panel -->
   <section id="authPanel" class="panel">
     <h2 id="authTitle">Login to NEARBUY</h2>
     <div class="tabs">
       <button id="tabLogin" class="active" onclick="switchAuthTab('login')">Login</button>
       <button id="tabRegister" onclick="switchAuthTab('register')">Register</button>
-      <button id="tabForgot" onclick="switchAuthTab('forgot')">Forgot Password</button>
+      <button id="tabForgot" onclick="switchAuthTab('forgot')">Reset</button>
     </div>
     <div class="field"><label>Email Address</label><input id="authEmail" type="email" placeholder="you@example.com"></div>
-    <div class="field" id="passwordField"><label>Password (min 6 characters)</label><input id="authPassword" type="password" placeholder="Enter password"></div>
+    <div class="field" id="passwordField"><label>Password (min 6 chars)</label><input id="authPassword" type="password" placeholder="Enter password"></div>
     <div id="authMsg"></div>
-    <div class="form-actions"><button id="authSubmitBtn" class="primary" onclick="handleAuthSubmit()">Login</button><button class="secondary" onclick="closeAuthPanel()">Close</button></div>
+    <div class="form-actions">
+      <button id="authSubmitBtn" class="primary" onclick="handleAuthSubmit()">Login</button>
+      <button class="secondary" onclick="closeAuthPanel()">Close</button>
+    </div>
   </section>
 
+  <!-- Profile Panel -->
   <section id="profilePanel" class="panel">
-    <h2>My Profile</h2><p id="profileEmail" style="font-weight:700;color:var(--blue);"></p>
-    <p class="small">Logged in via Firebase Authentication</p>
-    <div class="form-actions"><button class="danger" onclick="logoutUser()">Logout</button><button class="secondary" onclick="closeProfilePanel()">Close</button></div>
+    <h2>My Profile</h2>
+    <p id="profileEmail" style="font-weight:700;color:var(--green);margin:4px 0"></p>
+    <p class="meta">Logged in via Firebase Authentication</p>
+    <div class="form-actions">
+      <button class="danger" onclick="logoutUser()">Logout</button>
+      <button class="secondary" onclick="closeProfilePanel()">Close</button>
+    </div>
   </section>
 
-  <!-- Categories Scroll Bar -->
-  <div class="cat-scroll" id="catScroll">
-    <button class="cat-pill active" onclick="filterCat('All', this)">🔥 All New</button>
-    <button class="cat-pill wish-pill" id="wishTabBtn" onclick="filterCat('Wishlist', this)">❤️ Wishlist (0)</button>
-    <button class="cat-pill offer-pill" onclick="filterCat('Shop Offer', this)">🏷️ Year-End Sales</button>
-    <button class="cat-pill" onclick="filterCat('Bikes', this)">🏍️ Bikes</button>
-    <button class="cat-pill" onclick="filterCat('Electronics', this)">📱 Electronics</button>
-    <button class="cat-pill" onclick="filterCat('Mens Wear', this)">👕 Men's Wear</button>
-    <button class="cat-pill" onclick="filterCat('Kids Wear', this)">🧸 Kids Wear</button>
-    <button class="cat-pill" onclick="filterCat('Womens Wear', this)">👗 Women's Wear</button>
-    <button class="cat-pill" onclick="filterCat('Services', this)">🛠️ Services</button>
-  </div>
-
-  <div class="toolbar">
-    <button class="primary" onclick="openPost('Electronics')">＋ Post New Ad</button>
-    <button class="secondary" onclick="openPost('Shop Offer')" style="color:var(--red);border-color:#fca5a5">🔥 Post Shop Sale</button>
-  </div>
-
+  <!-- Post Ad Panel -->
   <section id="post" class="panel">
     <h2>Post an Ad</h2>
     <div class="field"><label>Category</label>
       <select id="category" onchange="toggleExtraFields()">
         <option value="Electronics">Electronics (Mobiles, TVs, Gadgets)</option>
-        <option value="Mens Wear">Men's Wear (Shirts, Jeans, Shoes)</option>
-        <option value="Kids Wear">Kids Wear (Clothes, Toys)</option>
-        <option value="Womens Wear">Women's Wear</option>
         <option value="Bikes">Bikes & Vehicles</option>
         <option value="Shop Offer">Local Shop Offer (Year-End / Clearance Sale)</option>
-        <option value="Services">Local Services (Auto, Catering, Jobs)</option>
+        <option value="Mens Wear">Men's Wear</option>
+        <option value="Kids Wear">Kids Wear</option>
+        <option value="Womens Wear">Women's Wear</option>
+        <option value="Services">Services (Auto, Catering, Jobs)</option>
       </select>
     </div>
-    <div class="field"><label>Ad Title / Shop Name</label><input id="title" placeholder="e.g. Honda Activa 6G / Sri Sai Mens Wear Sale"></div>
-    <div class="field"><label>Price (₹) — enter 0 for Free / Offer</label><input id="price" type="number" min="0" placeholder="e.g. 1500"></div>
-
-    <!-- Extra fields for Bikes -->
-    <div id="bikeFields" style="display:none;gap:10px" class="field">
-      <div style="flex:1"><label>Model Year</label><input id="bikeYear" type="number" placeholder="e.g. 2022"></div>
-      <div style="flex:1"><label>KM Driven</label><input id="bikeKm" type="number" placeholder="e.g. 15000"></div>
+    <div class="field"><label>Ad Title / Shop Name</label><input id="title" placeholder="e.g. Honda Activa 6G / Year-End Sale"></div>
+    <div class="field"><label>Price (₹) — 0 for Free / Offer</label><input id="price" type="number" min="0" placeholder="e.g. 1500"></div>
+    <div id="bikeFields" style="display:none;gap:8px" class="field">
+      <div style="flex:1"><label>Model Year</label><input id="bikeYear" type="number" placeholder="2022"></div>
+      <div style="flex:1"><label>KM Driven</label><input id="bikeKm" type="number" placeholder="15000"></div>
     </div>
-
-    <!-- Extra fields for Shop Offers -->
     <div id="offerFields" style="display:none" class="field">
-      <label>Offer Details / Valid Till</label>
-      <input id="offerTag" placeholder="e.g. 50% OFF • Valid till Dec 31">
+      <label>Offer Tag / Valid Till</label><input id="offerTag" placeholder="e.g. 50% OFF till Dec 31">
     </div>
-
     <div class="field">
       <label>Location / Area</label>
-      <div style="display:flex;gap:8px">
-        <input id="postLocation" placeholder="Tap GPS or type area (e.g. Meerpet)">
-        <button type="button" class="secondary" style="white-space:nowrap" onclick="fillPostLocation()">📍 GPS</button>
+      <div style="display:flex;gap:6px">
+        <input id="postLocation" placeholder="Tap GPS or type area">
+        <button type="button" class="secondary" onclick="fillPostLocation()">📍 GPS</button>
       </div>
     </div>
-
-    <div class="field"><label>Contact number</label><input id="phone" type="tel" maxlength="10" placeholder="10-digit mobile number"></div>
-    <div class="field"><label>Product photo <span class="small">(optional)</span></label>
-      <label class="upload-box" for="photo"><span class="upload-icon">📷</span><strong>＋ Upload Photo</strong><small>Tap here to choose a photo from your phone</small></label>
-      <input id="photo" type="file" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" alt="Selected photo preview">
+    <div class="field"><label>Contact Mobile</label><input id="phone" type="tel" maxlength="10" placeholder="10-digit number"></div>
+    <div class="field">
+      <label>Product Photo (optional)</label>
+      <label class="upload-box" for="photo"><strong>📷 Tap to Upload Photo</strong></label>
+      <input id="photo" type="file" accept="image/*" onchange="previewPhoto(event)">
+      <img id="photoPreview" alt="Preview">
     </div>
     <div id="postMsg"></div>
-    <div class="notice">⚠️ <strong>Safety Notice:</strong> NEARBUY Telangana is only a connecting platform. We are not responsible for products, shop offers, or payments. Always verify in person before paying.</div>
-    <div class="form-actions"><button id="publishBtn" class="primary" onclick="addAd()">Publish Ad</button><button class="secondary" onclick="closePost()">Cancel</button></div>
+    <div class="form-actions">
+      <button id="publishBtn" class="primary" onclick="addAd()">Publish Ad</button>
+      <button class="secondary" onclick="closePost()">Cancel</button>
+    </div>
   </section>
 
-  <h2 id="listTitle">Latest Near You</h2>
-  <div id="listings" class="listings-grid"><p class="small">Loading live ads from Firebase...</p></div>
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    <div>
+      <h3>Sell Fast in Telangana</h3>
+      <p>Zero fees • Direct calls • Local shop offers</p>
+    </div>
+    <button class="promo-btn" onclick="openPost('Shop Offer')">Post Offer</button>
+  </div>
+
+  <!-- 2x4 Category Grid -->
+  <div class="cat-grid" id="catGrid">
+    <div class="cat-item active" data-cat="All" onclick="filterCat('All')"><span>🔥</span>All Ads</div>
+    <div class="cat-item" data-cat="Shop Offer" onclick="filterCat('Shop Offer')"><span>🏷️</span>Shop Offers</div>
+    <div class="cat-item" data-cat="Bikes" onclick="filterCat('Bikes')"><span>🏍️</span>Bikes</div>
+    <div class="cat-item" data-cat="Electronics" onclick="filterCat('Electronics')"><span>📱</span>Electronics</div>
+    <div class="cat-item" data-cat="Mens Wear" onclick="filterCat('Mens Wear')"><span>👕</span>Men's Wear</div>
+    <div class="cat-item" data-cat="Kids Wear" onclick="filterCat('Kids Wear')"><span>🧸</span>Kids Wear</div>
+    <div class="cat-item" data-cat="Womens Wear" onclick="filterCat('Womens Wear')"><span>👗</span>Women's</div>
+    <div class="cat-item" data-cat="Services" onclick="filterCat('Services')"><span>🛠️</span>Services</div>
+  </div>
+
+  <h2>
+    <span id="listTitle">Recommended For You</span>
+    <button class="view-all" onclick="filterCat('All')">View all</button>
+  </h2>
+
+  <div id="listings" class="listings-grid">
+    <p class="meta">Loading live ads from Firebase...</p>
+  </div>
 
   <div class="notice">
-    <b>🛡️ Stay Safe on NEARBUY Telangana</b><br>
-    • Verify the item and seller directly before paying. Do not send advance UPI money.<br>
-    • Report fake accounts or suspicious ads using the <b>Report</b> button.
+    <b>🛡️ Stay Safe on NEARBUY Telangana:</b> Always inspect the item in person before paying. Never send advance UPI money or share OTPs.
   </div>
   <footer>NEARBUY · Telangana Local Marketplace · Powered by Firebase</footer>
 </main>
 
+<!-- Bottom Navigation Bar -->
 <nav>
-  <button onclick="filterCat('All', document.querySelector('.cat-pill'))"><b>⌂</b>Home</button>
-  <button onclick="document.getElementById('search').focus()"><b>⌕</b>Search</button>
-  <button onclick="openPost('Electronics')"><b>＋</b>Post Ad</button>
-  <button onclick="filterCat('Wishlist', document.getElementById('wishTabBtn'))"><b>❤️</b>Saved</button>
-  <button onclick="openAuthPanel()"><b>☰</b>Profile</button>
+  <button class="active-nav" onclick="filterCat('All')"><span class="ico">🏠</span>Home</button>
+  <button onclick="filterCat('Wishlist')"><span class="ico">❤️</span>Saved</button>
+  <button class="fab-sell" onclick="openPost('Electronics')" title="Post Ad">＋</button>
+  <button onclick="filterCat('MyAds')"><span class="ico">📋</span>My Ads</button>
+  <button onclick="openAuthPanel()"><span class="ico">👤</span>Account</button>
 </nav>
 
 <script type="module">
@@ -213,68 +255,56 @@ const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestor
 let ads = [], active = 'All', currentUser = null, authMode = 'login', compressedImageData = '';
 let userLat = null, userLng = null;
 
-// Wishlist state from localStorage
+// Wishlist via localStorage
 let wishlist = JSON.parse(localStorage.getItem('nearbuy_wishlist') || '[]');
-
-function updateWishTabCount() {
-  const btn = document.getElementById('wishTabBtn');
-  if (btn) btn.textContent = `❤️ Wishlist (${wishlist.length})`;
+function updateWishCount() {
+  const el = document.getElementById('wishCount');
+  if (el) el.textContent = wishlist.length;
 }
-
 window.toggleWishlist = function(id) {
-  if (wishlist.includes(id)) {
-    wishlist = wishlist.filter(item => item !== id);
-  } else {
-    wishlist.push(id);
-  }
+  if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+  else wishlist.push(id);
   localStorage.setItem('nearbuy_wishlist', JSON.stringify(wishlist));
-  updateWishTabCount();
+  updateWishCount();
   render();
 };
 
-// Register Service Worker for PWA
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 onAuthStateChanged(auth, user => {
   currentUser = user;
-  document.getElementById('topAuthBtn').textContent = user ? 'My Profile' : 'Login / Register';
   if (user) document.getElementById('profileEmail').textContent = 'Email: ' + user.email;
   render();
 });
 
-// Auto-Location GPS Helper
 window.detectUserLocation = function() {
   const txt = document.getElementById('locText');
-  if (!navigator.geolocation) { txt.textContent = '📍 GPS not supported on this browser'; return; }
-  txt.textContent = '📍 Detecting your location...';
+  if (!navigator.geolocation) { txt.textContent = 'No GPS'; return; }
+  txt.textContent = 'Detecting...';
   navigator.geolocation.getCurrentPosition(pos => {
-    userLat = pos.coords.latitude;
-    userLng = pos.coords.longitude;
-    txt.textContent = '📍 Showing nearest ads first (GPS ON)';
+    userLat = pos.coords.latitude; userLng = pos.coords.longitude;
+    txt.textContent = 'GPS Active';
     render();
-  }, () => {
-    txt.textContent = '📍 Showing all latest ads (Enable GPS)';
-  });
+  }, () => { txt.textContent = 'Enable GPS'; });
 };
 
 window.fillPostLocation = function() {
   const inp = document.getElementById('postLocation');
-  if (!navigator.geolocation) { alert('GPS not supported'); return; }
+  if (!navigator.geolocation) return alert('GPS not supported');
   inp.value = 'Detecting...';
   navigator.geolocation.getCurrentPosition(pos => {
-    userLat = pos.coords.latitude;
-    userLng = pos.coords.longitude;
+    userLat = pos.coords.latitude; userLng = pos.coords.longitude;
     inp.value = `GPS: ${userLat.toFixed(4)}, ${userLng.toFixed(4)}`;
-  }, () => { inp.value = ''; alert('Please enable Location permission on your phone.'); });
+  }, () => { inp.value = ''; alert('Enable Location permission.'); });
 };
 
 function calcDist(lat1, lon1, lat2, lon2) {
   if (!lat1 || !lat2) return null;
-  const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+  const R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
   const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-  return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1);
+  return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a))).toFixed(1);
 }
 
 window.toggleExtraFields = function() {
@@ -283,80 +313,106 @@ window.toggleExtraFields = function() {
   document.getElementById('offerFields').style.display = (cat === 'Shop Offer') ? 'block' : 'none';
 };
 
+// Fixed Firebase Load (with fallback if index/createdAt missing)
 async function loadAds() {
+  const box = document.getElementById('listings');
   try {
     const q = query(collection(db, 'ads'), orderBy('createdAt', 'desc'));
     const snapshot = await getDocs(q);
     ads = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    updateWishTabCount();
+    updateWishCount();
     render();
   } catch (err) {
-    document.getElementById('listings').innerHTML = `<p class="error-msg">Firebase Error: ${escapeHtml(err.message)}</p>`;
+    console.warn('Ordered query failed, trying simple load:', err);
+    try {
+      const snapshot = await getDocs(collection(db, 'ads'));
+      ads = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      updateWishCount();
+      render();
+    } catch (err2) {
+      box.innerHTML = `<div class="error-msg" style="grid-column:1/-1">Firebase Error: ${escapeHtml(err2.message)}<br><small>Check Firestore Rules or Internet connection.</small></div>`;
+    }
   }
 }
 
 window.render = function() {
   const q = document.getElementById('search').value.toLowerCase();
   let items = ads.filter(a => {
-    const catMatch = (active === 'All') || (active === 'Wishlist' ? wishlist.includes(a.id) : a.cat === active);
-    const searchMatch = String(a.title || '').toLowerCase().includes(q) || String(a.dist || '').toLowerCase().includes(q) || String(a.cat || '').toLowerCase().includes(q);
+    let catMatch = true;
+    if (active === 'Wishlist') catMatch = wishlist.includes(a.id);
+    else if (active === 'MyAds') catMatch = currentUser && a.userId === currentUser.uid;
+    else if (active !== 'All') catMatch = (a.cat === active);
+
+    const searchMatch = String(a.title || '').toLowerCase().includes(q) ||
+                        String(a.dist || '').toLowerCase().includes(q) ||
+                        String(a.cat || '').toLowerCase().includes(q);
     return catMatch && searchMatch;
   });
 
   if (userLat && userLng) {
-    items = items.map(a => ({ ...a, kmAway: calcDist(userLat, userLng, a.lat, a.lng) }));
+    items = items.map(a  => ({ ...a, kmAway: calcDist(userLat, userLng, a.lat, a.lng) }));
     items.sort((a, b) => (a.kmAway !== null ? Number(a.kmAway) : 9999) - (b.kmAway !== null ? Number(b.kmAway) : 9999));
   }
 
-  document.getElementById('listings').innerHTML = items.length ? items.map(a => {
+  const box = document.getElementById('listings');
+  if (!items.length) {
+    const emptyMsg = active === 'Wishlist' ? 'No saved ads yet. Tap ❤️ on any photo to save!' :
+                     active === 'MyAds' ? (currentUser ? 'You have not posted any ads yet.' : 'Login to see your posted ads.') :
+                     'No ads found in this category.';
+    box.innerHTML = `<p class="meta" style="grid-column:1/-1;text-align:center;padding:20px">${emptyMsg}</p>`;
+    return;
+  }
+
+  box.innerHTML = items.map(a => {
     const isOwner = currentUser && a.userId === currentUser.uid;
     const isOffer = a.cat === 'Shop Offer';
     const isBike = a.cat === 'Bikes';
     const isSaved = wishlist.includes(a.id);
 
-    let badgeHtml = `<span class="badge">${escapeHtml(a.cat || 'General')}</span>`;
-    if (isOffer) badgeHtml = `<span class="sale-badge">🔥 ${escapeHtml(a.offerTag || 'SALE')}</span>`;
-    if (isBike) badgeHtml = `<span class="bike-badge">🏍️ BIKE</span>`;
-
-    const bikeMeta = isBike && (a.bikeYear || a.bikeKm) ? `<div class="small" style="font-weight:700;color:#334155">${a.bikeYear ? a.bikeYear : ''} ${a.bikeKm ? '• ' + Number(a.bikeKm).toLocaleString('en-IN') + ' km' : ''}</div>` : '';
+    let badge = `<span class="badge">${escapeHtml(a.cat || 'Ad')}</span>`;
+    if (isOffer) badge = `<span class="sale-badge">🔥 ${escapeHtml(a.offerTag || 'OFFER')}</span>`;
+    if (isBike) badge = `<span class="bike-badge">🏍️ ${a.bikeYear || 'BIKE'}</span>`;
     const distLabel = a.kmAway ? ` • ${a.kmAway} km` : '';
 
     return `<article class="listing ${isOffer ? 'is-offer' : ''}">
-      <div class="photo">${a.image ? `<img src="${a.image}" alt="">` : (isOffer ? '🏷️' : isBike ? '?'🏍️' : '📦')}</div>
-      <div class="card-row">
-        ${badgeHtml}
-        <button class="wish-btn ${isSaved ? 'saved' : ''}" onclick="toggleWishlist('${a.id}')" title="Save to Wishlist">${isSaved ? '❤️' : '🤍'}</button>
+      <div class="photo-wrap">
+        ${a.image ? `<img src="${a.image}" alt="">` : (isOffer ? '🏷️' : isBike ? '🏍️' : '📦')}
+        <button class="wish-btn" onclick="toggleWishlist('${a.id}')" title="Save">${isSaved ? '❤️' : '🤍'}</button>
       </div>
-      <h3>${escapeHtml(a.title || '')}</h3>
-      <div class="price">${Number(a.price) === 0 ? (isOffer ? 'Check Offer' : 'Free') : '₹' + Number(a.price).toLocaleString('en-IN')}</div>
-      ${bikeMeta}
-      <div class="small">📍 ${escapeHtml(a.dist || 'Telangana')}${distLabel}</div>
-      <div class="card-actions">
-        ${a.phone ? `<a class="call-link" href="tel:${escapeHtml(a.phone)}">📞 Call</a>` : ''}
-        <button class="report-btn" onclick="alert('Report received. Our team will review this ad.')">Report</button>
+      <div class="card-body">
+        ${badge}
+        <div class="price">${Number(a.price) === 0 ? (isOffer ? 'Check Offer' : 'Free') : '₹' + Number(a.price).toLocaleString('en-IN')}</div>
+        <h3>${escapeHtml(a.title || '')}</h3>
+        <div class="meta">📍 ${escapeHtml(a.dist || 'Telangana')}${distLabel}</div>
+        <div class="card-actions">
+          ${a.phone ? `<a class="call-link" href="tel:${escapeHtml(a.phone)}">📞 Call</a>` : ''}
+          <button class="report-btn" onclick="alert('Report submitted.')">Report</button>
+        </div>
         ${isOwner ? `<button class="del-btn" onclick="deleteAd('${a.id}')">Delete Ad</button>` : ''}
       </div>
     </article>`;
-  }).join('') : `<p class="small">${active === 'Wishlist' ? 'No saved ads yet. Tap the 🤍 heart icon on any ad to save it!' : 'No live ads yet in this category. Be the first to post!'}</p>`;
+  }).join('');
 };
 
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-window.filterCat = function(c, btn) {
+window.filterCat = function(c) {
   active = c;
-  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.getElementById('listTitle').textContent = c === 'All' ? 'Latest Near You' : (c === 'Wishlist' ? 'My Saved Wishlist' : c + ' Listings');
+  document.querySelectorAll('.cat-item').forEach(el => el.classList.toggle('active', el.dataset.cat === c));
+  document.getElementById('listTitle').textContent =
+    c === 'All' ? 'Recommended For You' :
+    c === 'Wishlist' ? 'My Saved Wishlist' :
+    c === 'MyAds' ? 'My Posted Ads' : c;
   render();
 };
 
 window.deleteAd = async function(id) {
-  if (!confirm('Are you sure you want to delete this ad?')) return;
+  if (!confirm('Delete this ad?')) return;
   try {
     await deleteDoc(doc(db, 'ads', id));
-    wishlist = wishlist.filter(item => item !== id);
+    wishlist = wishlist.filter(x => x !== id);
     localStorage.setItem('nearbuy_wishlist', JSON.stringify(wishlist));
-    updateWishTabCount();
+    updateWishCount();
     await loadAds();
   } catch (err) { alert('Delete failed: ' + err.message); }
 };
@@ -380,19 +436,19 @@ window.switchAuthTab = function(mode) {
 window.handleAuthSubmit = async function() {
   const email = document.getElementById('authEmail').value.trim(), pass = document.getElementById('authPassword').value, msg = document.getElementById('authMsg');
   msg.innerHTML = '';
-  if (!email) { msg.innerHTML = '<div class="error-msg">Enter your email.</div>'; return; }
-  if (authMode !== 'forgot' && pass.length < 6) { msg.innerHTML = '<div class="error-msg">Password must be at least 6 characters.</div>'; return; }
+  if (!email) { msg.innerHTML = '<div class="error-msg">Enter email.</div>'; return; }
+  if (authMode !== 'forgot' && pass.length < 6) { msg.innerHTML = '<div class="error-msg">Min 6 characters.</div>'; return; }
   try {
-    if (authMode === 'register') { await createUserWithEmailAndPassword(auth, email, pass); setTimeout(closeAuthPanel, 800); }
+    if (authMode === 'register') { await createUserWithEmailAndPassword(auth, email, pass); setTimeout(closeAuthPanel, 700); }
     else if (authMode === 'login') { await signInWithEmailAndPassword(auth, email, pass); setTimeout(closeAuthPanel, 600); }
-    else { await sendPasswordResetEmail(auth, email); msg.innerHTML = '<div class="status-msg">Password reset email sent!</div>'; }
+    else { await sendPasswordResetEmail(auth, email); msg.innerHTML = '<div class="status-msg">Reset email sent!</div>'; }
   } catch (err) { msg.innerHTML = `<div class="error-msg">${escapeHtml(err.message)}</div>`; }
 };
 
 window.logoutUser = async function() { await signOut(auth); closeProfilePanel(); };
 
 window.openPost = function(cat) {
-  if (!currentUser) { alert('Please Login or Register first to post an ad.'); openAuthPanel(); return; }
+  if (!currentUser) { alert('Please Login first to post an ad.'); openAuthPanel(); return; }
   document.getElementById('post').classList.add('show');
   document.getElementById('category').value = cat;
   toggleExtraFields();
@@ -431,8 +487,8 @@ window.addAd = async function() {
   const offerTag = document.getElementById('offerTag').value.trim();
   const msg = document.getElementById('postMsg'), btn = document.getElementById('publishBtn');
 
-  if (!title) { msg.innerHTML = '<div class="error-msg">Enter an ad title.</div>'; return; }
-  if (!/^[6-9]\d{9}$/.test(phone)) { msg.innerHTML = '<div class="error-msg">Enter a valid 10-digit mobile number.</div>'; return; }
+  if (!title) { msg.innerHTML = '<div class="error-msg">Enter ad title.</div>'; return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { msg.innerHTML = '<div class="error-msg">Enter valid 10-digit mobile.</div>'; return; }
 
   btn.disabled = true; btn.textContent = 'Publishing...'; msg.innerHTML = '';
   try {
@@ -443,23 +499,17 @@ window.addAd = async function() {
       userId: currentUser.uid, userEmail: currentUser.email,
       createdAt: serverTimestamp()
     });
-    document.getElementById('title').value = '';
-    document.getElementById('price').value = '';
-    document.getElementById('phone').value = '';
-    document.getElementById('bikeYear').value = '';
-    document.getElementById('bikeKm').value = '';
-    document.getElementById('offerTag').value = '';
-    document.getElementById('photo').value = '';
+    ['title','price','phone','bikeYear','bikeKm','offerTag','photo'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('photoPreview').style.display = 'none';
     compressedImageData = '';
     closePost(); await loadAds();
-    alert('Success! Your ad is now live on NEARBUY.');
+    alert('Success! Your ad is live.');
   } catch (err) { msg.innerHTML = `<div class="error-msg">Error: ${escapeHtml(err.message)}</div>`; }
   finally { btn.disabled = false; btn.textContent = 'Publish Ad'; }
 };
 
-updateWishTabCount();
+updateWishCount();
 loadAds();
 </script>
 </body>
-</html
+</html>
