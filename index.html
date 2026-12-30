@@ -768,7 +768,6 @@ window.addAd = async function() {
   } catch (err) { msg.innerHTML = `<div class="error-msg">Error: ${escapeHtml(err.message)}</div>`; }
   finally { btn.disabled = false; btn.textContent = 'Publish Ad'; }
 };
-
 updateWishCount();
 loadAds();
 </script>
