@@ -592,7 +592,7 @@ async function loadAds() {
   const box = document.getElementById('listings');
   try {
     const q = query(collection(db, 'ads'), orderBy('createdAt', 'desc'));
-    cconst snapshot = await getDocs(q);
+    const snapshot = await getDocs(q);
     ads = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
     updateWishCount();
     render();
